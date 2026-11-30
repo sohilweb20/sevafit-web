@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TEAM } from "@/lib/data";
-import { Eyebrow, FacebookIcon, InstagramIcon, Reveal, SplitWords, XIcon } from "./ui";
+import { TEAM, BRAND } from "@/lib/data";
+import { Eyebrow, InstagramIcon, Reveal, SplitWords } from "./ui";
 
 export default function Team() {
   return (
@@ -34,16 +34,15 @@ export default function Team() {
               <h3 className="relative mt-7 text-center font-display text-3xl">{m.name}</h3>
               <p className="relative mt-1 text-center text-xs font-semibold uppercase tracking-[0.25em] text-sand">{m.role}</p>
               <div className="relative mt-6 flex justify-center gap-3 text-white/60">
-                {[FacebookIcon, XIcon, InstagramIcon].map((Icon, k) => (
-                  <a
-                    key={k}
-                    href="#"
-                    aria-label="Social link"
-                    className="grid h-9 w-9 place-items-center rounded-full bg-white/5 transition hover:bg-sand hover:text-ink"
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                  </a>
-                ))}
+                <a
+                  href={BRAND.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="grid h-9 w-9 place-items-center rounded-full bg-white/5 transition hover:bg-sand hover:text-ink"
+                >
+                  <InstagramIcon className="h-3.5 w-3.5" />
+                </a>
               </div>
             </motion.article>
           ))}

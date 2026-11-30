@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { BRAND } from "@/lib/data";
-import { FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon } from "./ui";
+import { InstagramIcon, MailIcon, PhoneIcon, PinIcon } from "./ui";
 
 export default function Footer() {
   return (
@@ -17,11 +17,9 @@ export default function Footer() {
               <span className="font-display text-4xl sm:text-5xl">Sevafit Hardware</span>
             </a>
             <div className="mt-6 flex gap-3">
-              {[FacebookIcon, InstagramIcon].map((Icon, i) => (
-                <a key={i} href="#" aria-label="Social link" className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-sand hover:text-ink">
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
+              <a href={BRAND.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition hover:bg-sand hover:text-ink">
+                <InstagramIcon className="h-4 w-4" />
+              </a>
             </div>
           </div>
           <ul className="space-y-4 text-[15px]">

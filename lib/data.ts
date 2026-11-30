@@ -4,6 +4,7 @@ export const BRAND = {
   phone: "+91-9414810337",
   phoneHref: "tel:+919414810337",
   email: "Sevafithardware@gmail.com",
+  instagram: "https://www.instagram.com/sevafit_hardwares?dmpr=MWFkMm1kOXIwMzJzeA==",
   base: "Noida and Aligarh, UP",
   address: "Near Star Medical, New Hindon Vihar, Neelmani Colony, Mohan Nagar, Ghaziabad, Uttar Pradesh, India",
   hours: "Everyday: 10am to 10pm",

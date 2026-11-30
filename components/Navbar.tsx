@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import { NAV } from "@/lib/data";
-import { FacebookIcon, InstagramIcon } from "./ui";
+import { NAV, BRAND } from "@/lib/data";
+import { InstagramIcon } from "./ui";
 
 export default function Navbar() {
   const [active, setActive] = useState("home");
@@ -73,10 +73,7 @@ export default function Navbar() {
             >
               Contact
             </a>
-            <a href="#" aria-label="Facebook" className="hidden text-white/70 transition hover:text-sand sm:block">
-              <FacebookIcon className="h-4 w-4" />
-            </a>
-            <a href="#" aria-label="Instagram" className="hidden text-white/70 transition hover:text-sand sm:block">
+            <a href={BRAND.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hidden text-white/70 transition hover:text-sand sm:block">
               <InstagramIcon className="h-[18px] w-[18px]" />
             </a>
             <button

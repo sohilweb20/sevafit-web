@@ -22,13 +22,31 @@ export default function Contact({ product }: { product: { name: string; n: numbe
     setSent(false);
   }
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const subject = `Website enquiry from ${f.get("first")} ${f.get("last")}`;
-    const body = `${f.get("message")}\n\n— ${f.get("first")} ${f.get("last")}\n${f.get("email")}`;
-    window.location.href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(f)),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "Something went wrong.");
+      form.reset();
+      setMessage("");
+      setSent(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -75,7 +93,7 @@ export default function Contact({ product }: { product: { name: string; n: numbe
                       </svg>
                     </div>
                     <h3 className="mt-6 font-display text-4xl text-ink">Thank you!</h3>
-                    <p className="mx-auto mt-2 max-w-xs text-sm text-ink/70">Your email app should open with your note ready to send. We usually reply within a day.</p>
+                    <p className="mx-auto mt-2 max-w-xs text-sm text-ink/70">Your message has been sent. We usually reply within a day.</p>
                     <button onClick={() => setSent(false)} className="mt-6 text-xs font-semibold uppercase tracking-wider text-ink underline underline-offset-4">
                       Send another
                     </button>
@@ -108,9 +126,9 @@ export default function Contact({ product }: { product: { name: string; n: numbe
                     <label className={label}>Message*</label>
                   </div>
                   <div className="flex items-center justify-between sm:col-span-2">
-                    <p className="text-xs text-ink/60">We reply within one business day.</p>
-                    <button className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-sm font-semibold text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,.7)] transition hover:bg-ink-3">
-                      Submit
+                    <p className={`text-xs ${error ? "text-red-700" : "text-ink/60"}`}>{error || "We reply within one business day."}</p>
+                    <button disabled={sending} className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-sm font-semibold text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,.7)] transition hover:bg-ink-3">
+                      {sending ? "Sending..." : "Submit"}
                       <Arrow className="h-4 w-4 text-sand transition-transform group-hover:translate-x-1" />
                     </button>
                   </div>
